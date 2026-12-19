@@ -222,4 +222,30 @@ const getUserList = async (req, res, next) => {
   return res.status(200).json({data: userList})
 }
 
-module.exports = { addAuthReport, getAuthReport, signUp, signIn, adminLogin, getUserList };
+const addAdmin = async (req, res, next) => {
+  try {
+    const { UserId } = req.params;
+
+    const result = await UserModel.updateOne(
+      { _id: UserId },
+      {
+        $addToSet: { role: "admin" }
+      }
+    );
+
+    if (result.matchedCount === 0) {
+      return res.status(404).json({
+        message: "User not found"
+      });
+    }
+
+    return res.status(200).json({
+      message: "Admin role added successfully"
+    });
+
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = { addAuthReport, getAuthReport, signUp, signIn, adminLogin, getUserList, addAdmin };
