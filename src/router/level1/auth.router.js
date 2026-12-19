@@ -29,6 +29,6 @@ router.post("/signUpUser", signUp)
 router.post("/signInUser", signIn)
 router.post("/adminLogin", adminLogin)
 router.post("/userList", getUserList)
-router.post("/promoteUserRoleToAdmin", addAdmin)
+router.post("/promoteUserRoleToAdmin/:UserId", addAdmin)
 
 module.exports = router;
