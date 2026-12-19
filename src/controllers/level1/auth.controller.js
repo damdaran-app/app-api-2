@@ -217,4 +217,9 @@ const adminLogin = async (req, res, next) => {
   }
 };
 
-module.exports = { addAuthReport, getAuthReport, signUp, signIn, adminLogin };
+const getUserList = async (req, res, next) => {
+  const userList = await UserModel.find()
+  return res.status(200).json({data: userList})
+}
+
+module.exports = { addAuthReport, getAuthReport, signUp, signIn, adminLogin, getUserList };
