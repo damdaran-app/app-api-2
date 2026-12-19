@@ -6,7 +6,8 @@ const {
   signUp,
   signIn,
   adminLogin,
-  getUserList
+  getUserList,
+  addAdmin
 } = require("../../controllers/level1/auth.controller");
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
@@ -28,6 +29,6 @@ router.post("/signUpUser", signUp)
 router.post("/signInUser", signIn)
 router.post("/adminLogin", adminLogin)
 router.post("/userList", getUserList)
-router.post("/promoteUserRoleToAdmin", getUserList)
+router.post("/promoteUserRoleToAdmin", addAdmin)
 
 module.exports = router;
